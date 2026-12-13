@@ -1,108 +1,72 @@
-# Olist E-Commerce Sales & Customer Behaviour Analysis
+Olist E-Commerce Sales Analysis - Python, SQL and Data Visualization Project
+This project analyzes Olist's Brazilian e-commerce sales data (2016–2018) to uncover insights into customer behaviour, product performance, geographic trends, payment preferences and delivery experience. The project involves:
+- ETL Process: Extracting, cleaning, transforming and loading data from eight CSV tables into SQLite using Python and Pandas.
+- SQL Analysis: Analyzing sales trends, customer purchasing behaviour, payment patterns and seller performance.
+- Interactive Dashboard: Visualizing key business metrics, customer segmentation and retention using Plotly.
+🛠 Tools and Technologies Used
+- Programming: Python, SQL
+- Libraries: Pandas, NumPy, Plotly
+- Database: SQLite
+- Visualization: Plotly (Power BI implementation guide also included)
+- Platform: Google Colab, Jupyter Notebook
+- Data Source: Brazilian E-Commerce Public Dataset by Olist (Kaggle)
+Project Structure
+The project is organized into three main components:
+1. Data Cleaning & ETL
+Objective: Prepare reliable, analysis-ready data for business analysis.
 
-This project analyzes **99,441 orders from the Brazilian Olist e-commerce dataset (2016–2018)** to uncover sales trends, customer purchasing behaviour, product performance, payment preferences and delivery experience.
+Key Processes:
+- Data cleaning, missing-value checks and duplicate detection.
+- Integration of customer, order, product, seller, payment and review data.
+- Creation of fact tables and export of analytical results.
+Files:
+- [Olist_Analysis.ipynb](Olist_Analysis.ipynb)
+- [pipeline.py](pipeline.py)
+2. SQL Analysis & Customer Analytics
+Objective: Identify business trends and customer purchasing patterns using SQL and Python.
 
-The project covers:
-- **ETL Process:** Cleaning, transforming and loading eight source tables into SQLite using Python and Pandas.
-- **SQL Analysis:** Analyzing sales, customer behaviour, payments and operational performance.
-- **Customer Analytics:** RFM segmentation and monthly cohort retention analysis.
-- **Interactive Dashboard:** Visualizing business KPIs and analytical findings using Plotly.
+Key Analyses:
+- Customer Behaviour: Repeat purchase rates, RFM segmentation and monthly cohort retention.
+- Product Performance: Top-selling categories and monthly merchandise sales.
+- Seller Insights: Order volumes, regional performance and delivery outcomes.
+- Payment Analysis: Payment methods and their share of recorded payment value.
+Files:
+- [analysis.sql](analysis.sql)
+- [](real_results/) — Analytical summary files.
+3. Interactive Dashboard
+Objective: Present key metrics and business insights through interactive visualizations.
 
----
-
-## 🛠 Tools and Technologies Used
-
-- **Programming:** Python, SQL
-- **Libraries:** Pandas, NumPy, Plotly
-- **Database:** SQLite
-- **Platforms:** Google Colab, Jupyter Notebook, GitHub
-- **Data Source:** [Brazilian E-Commerce Public Dataset by Olist — Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
-
----
-
-## 📂 Project Structure
-
-### 1. Data Cleaning & ETL
-
-**Objective:** Prepare reliable data for analysis while preserving the correct level of detail for orders, items and payments.
-
-- Cleaned and integrated eight source tables.
-- Checked missing values, duplicate records and referential integrity.
-- Created analysis-ready fact tables and exported summary results.
-
-**Files:** [`Olist_Analysis.ipynb`](Olist_Analysis.ipynb), [`pipeline.py`](pipeline.py)
-
-### 2. SQL Analysis
-
-**Objective:** Identify trends and business insights using SQL queries, joins, CTEs and window functions.
-
-- **Sales Performance:** Monthly sales trends, order volumes and average order value.
-- **Product Performance:** Top-selling categories and regional sales distribution.
-- **Payment Analysis:** Payment method usage and payment value shares.
-- **Operational Analysis:** Seller activity, delivery performance and customer review scores.
-
-**File:** [`analysis.sql`](analysis.sql)
-
-### 3. Customer Behaviour & Retention
-
-**Objective:** Understand repeat purchasing and identify customer segments for potential targeted campaigns.
-
-- **RFM Analysis:** Rule-based segmentation using recency, frequency and monetary value.
-- **Cohort Analysis:** Monthly retention based on customers' first observed delivered purchase.
-- **Repeat Purchase Analysis:** Identification of repeat customers and their share of unique buyers.
-
-**Files:** [`rfm_segments.csv`](real_results/rfm_segments.csv), [`cohorts.csv`](real_results/cohorts.csv), [`repeat_purchase.csv`](real_results/repeat_purchase.csv)
-
-### 4. Interactive Dashboard
-
-**Objective:** Communicate business performance and customer insights through clear visualizations.
-
-- Sales trends and key business KPIs.
-- Product category and regional performance.
-- Payment method distribution and seller activity.
-- Customer segmentation, cohort retention and delivery experience.
-
-**Files:** [`dashboard.html`](real_results/dashboard.html), [`dashboard.py`](dashboard.py)
-
-Download the HTML dashboard and open it in a browser to explore the interactive charts. GitHub's normal file preview does not execute HTML.
-
-A supplementary [Power BI implementation guide](POWER_BI_GUIDE.md) is included. The adapted Power BI report itself is not distributed pending verification and reuse permission.
-
----
-
-## 📊 Key Findings
-
-| Business Metric | Result |
-|---|---:|
-| Total source orders | 99,441 |
-| Delivered orders | 96,478 |
-| Unique purchasing customers | 93,358 |
-| Merchandise sales | R$13,221,498.11 |
-| Average merchandise order value | R$137.04 |
-| Repeat customers | 2,801 |
-| Observed repeat purchase rate | 3.00% |
-| Credit card share of payment value | 78.46% |
-| Late delivery rate | 6.77% |
-| Average order review score | 4.16 / 5 |
-
-### Key Insights
-
-- **Regional Performance:** São Paulo recorded the highest merchandise sales (R$5.07 million).
-- **Product Performance:** Health and beauty was the leading category by merchandise sales (R$1.23 million).
-- **Customer Retention:** Seven RFM segments were identified, including 14,403 recent high-spend customers.
-- **Payment Behaviour:** Credit cards accounted for 78.46% of recorded payment value.
-- **Customer Experience:** On-time deliveries received an average review score of 4.29/5, compared with 2.27/5 for late deliveries.
-- **Sales Trends:** Monthly merchandise sales increased through much of 2017, peaking in November 2017.
-
----
-
-## 💡 Business Recommendations
-
-1. **Customer Retention:** Test targeted repeat-purchase campaigns for recent high-spend customers.
-2. **Marketing Strategy:** Investigate high-performing product categories and regions when planning campaigns.
-3. **Payment Experience:** Consider monitoring payment completion and checkout friction in future analyses.
-4. **Operational Efficiency:** Investigate late deliveries and their association with customer satisfaction.
-
-These are proposed business actions, not measured improvements.
+Key Visualizations:
+- Sales Performance: Merchandise sales, delivered orders and average order value.
+- Customer Segmentation: RFM segments and cohort retention heatmap.
+- Product & Regional Trends: Leading product categories and customer states.
+- Customer Experience: Delivery performance, review scores and payment patterns.
+Files:
+- [dashboard.html](real_results/dashboard.html) — Download and open in a browser.
+- [dashboard.py](dashboard.py) — Dashboard generation script.
+- [POWER_BI_GUIDE.md](POWER_BI_GUIDE.md) — Supplementary Power BI implementation guide; the adapted PBIX report is not included pending verification and reuse permission.
+📊 Key Features of the Analysis
+Business KPIs
+Metric	Result
+Source orders	99,441
+Delivered orders	96,478
+Unique delivered-order customers	93,358
+Merchandise sales	R$13.22 million
+Average merchandise order value	R$137.04
+Observed repeat customer rate	3.00%
+Credit card share of payment value	78.46%
+Late delivery rate	6.77%
+Average order review score	4.16/5
 
 
+Key Insights
+- Regional Performance: São Paulo led merchandise sales at R$5.07 million.
+- Product Performance: Health and beauty was the leading category at R$1.23 million.
+- Customer Retention: Seven RFM segments, including 14,403 recent high-spend customers, were identified.
+- Sales Trends: Monthly merchandise sales peaked in November 2017.
+- Customer Experience: On-time orders averaged 4.29/5 in reviews, compared with 2.27/5 for late orders.
+Benefits of the Project
+1. Customer Retention: Identify customer segments for targeted repeat-purchase campaigns.
+2. Marketing Strategy: Support campaign planning using category and regional sales trends.
+3. Operational Efficiency: Identify delivery reliability and customer experience improvement opportunities.
+4. Data-Driven Decisions: Communicate business performance through KPIs and interactive visualizations.
