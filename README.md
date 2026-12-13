@@ -100,21 +100,3 @@ The project is organized into three main components:
 3. **Operational Efficiency**: Identify delivery reliability and customer experience improvement opportunities.
 4. **Data-Driven Decisions**: Communicate business performance through KPIs and interactive visualizations.
 
-These are potential business applications, not measured improvements.
-
----
-
-## How to Run the Project
-
-1. Download the original dataset from Kaggle.
-2. Open `Olist_Analysis.ipynb` in Google Colab and run the cells with `MODE = 'real'`.
-3. Upload the dataset ZIP when prompted and download the generated results.
-4. Open `dashboard.html` in a browser. Dependencies for local execution are listed in `requirements.txt`.
-
----
-
-## Data Notes & Attribution
-
-The main analysis covers delivered orders; order-status analysis covers all source orders. Merchandise sales exclude freight and are not profit or net revenue. Repeat rates are limited to the observed period; cohort censoring applies. Findings are descriptive, not causal. The [data quality audit](real_results/data_quality.csv) records one missing delivered-order payment and 276 payment discrepancies above BRL 0.02. SQL outputs and RFM summaries were reconciled against the exported database; three synthetic-fixture tests passed. Raw-data ETL was not independently rerun during packaging.
-
-Data credit: Olist. An example Olist sales analysis project inspired the scope; its original SQL and Power BI report are not redistributed. Code developed with AI assistance. No affiliation with Olist or American Express is implied.
