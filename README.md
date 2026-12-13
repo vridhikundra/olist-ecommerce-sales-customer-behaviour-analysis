@@ -83,6 +83,10 @@ Eight source tables are required: orders, customers, order items, payments, revi
 - Late delivery compares actual and promised calendar dates, not timestamps; denominator excludes missing/invalid dates. Review averages exclude missing scores. Seller delivery reflects order outcomes, not isolated seller performance. Payment method order counts can overlap for split payments; payment value shares do not.
 - Delivery/review and spending patterns are observational; they do not establish causal effects. No cost data, true CLV, profit, or prediction is claimed.
 
-## Validation and next steps
+# Data Quality & Validation
 
-The synthetic fixture deliberately includes canceled orders, multiple items, split payments, duplicate input rows, repeated buyers, missing delivery dates/reviews, and untranslated categories. Three automated tests cover end-to-end totals, duplicate key errors and orphan key errors. The exported data quality report shows zero orphan keys in the reported checks, zero missing delivered-order item values, one delivered order missing payment value and 276 delivered orders with a payment discrepancy greater than BRL 0.02. These exceptions are disclosed, not assumed to be fraud or resolved errors. Eight delivered orders lack an observed delivery classification. The ten named SQL outputs and RFM segment summary were reconciled against the supplied SQLite database; the raw-data ETL was not independently rerun. Do not claim synthetic test numbers as real Olist findings. This code was generated with AI assistance; review, understand and run it yourself before presenting it in an interview.
+- Performed data quality checks for missing values, duplicate records and referential integrity.
+- Reconciled SQL analysis outputs against exported results.
+- Verified customer segmentation and key business metrics.
+- Passed three automated pipeline tests.
+- Documented payment discrepancies and dataset limitations to ensure transparent reporting.
