@@ -1,0 +1,4 @@
+delivery_status,orders,reviewed_orders,avg_review
+Late,6534,6381,2.27
+On time,89936,89443,4.29
+Unknown,8,8,4.5

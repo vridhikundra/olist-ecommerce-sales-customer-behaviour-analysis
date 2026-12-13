@@ -1,0 +1,18 @@
+table,raw_rows,exact_duplicates_removed,missing_cells_before,clean_rows
+orders,99441,0.0,4908.0,99441.0
+customers,99441,0.0,0.0,99441.0
+items,112650,0.0,0.0,112650.0
+payments,103886,0.0,0.0,103886.0
+reviews,99224,0.0,145903.0,99224.0
+products,32951,0.0,2448.0,32951.0
+sellers,3095,0.0,0.0,3095.0
+translations,71,0.0,0.0,71.0
+orders.customer_id orphan keys,0,,,
+items.order_id orphan keys,0,,,
+items.product_id orphan keys,0,,,
+items.seller_id orphan keys,0,,,
+payments.order_id orphan keys,0,,,
+reviews.order_id orphan keys,0,,,
+delivered orders missing item_value,0,,,
+delivered orders missing payment_value,1,,,
+delivered orders payment difference > BRL 0.02 (observed only),276,,,
