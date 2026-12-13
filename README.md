@@ -1,92 +1,108 @@
 # Olist E-Commerce Sales & Customer Behaviour Analysis
 
-**Status:** Real-data analysis executed in Google Colab. The included summary CSVs and interactive HTML dashboard are from the real-data run. The ten named SQL outputs and RFM segments were reconciled against the exported SQLite database; three synthetic-fixture tests passed. The original raw dataset was not independently reprocessed during this packaging review. A supplementary Power BI report is not distributed pending verification and reuse permission.
+This project analyzes **99,441 orders from the Brazilian Olist e-commerce dataset (2016–2018)** to uncover sales trends, customer purchasing behaviour, product performance, payment preferences and delivery experience.
 
-## Business objective
+The project covers:
+- **ETL Process:** Cleaning, transforming and loading eight source tables into SQLite using Python and Pandas.
+- **SQL Analysis:** Analyzing sales, customer behaviour, payments and operational performance.
+- **Customer Analytics:** RFM segmentation and monthly cohort retention analysis.
+- **Interactive Dashboard:** Visualizing business KPIs and analytical findings using Plotly.
 
-Measure delivered-order sales, customer repeat purchasing, product and payment mix, and delivery experience in the historical Brazilian marketplace dataset. Produce decision-ready outputs without inflating order counts or treating payment records as separate orders.
+---
 
-## Source and attribution
+## 🛠 Tools and Technologies Used
 
-Original data: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), anonymized commercial data covering approximately 100,000 orders in 2016–2018. Follow the dataset's current terms and credit Olist. Raw commercial data is not redistributed here. An example Olist sales analysis project inspired the scope. Its SQL and Power BI files were reviewed but are not included in the separate Python/SQL implementation. A supplementary report adapted from that example is not distributed here pending attribution, permission and metric verification. No affiliation with Olist or American Express is implied.
+- **Programming:** Python, SQL
+- **Libraries:** Pandas, NumPy, Plotly
+- **Database:** SQLite
+- **Platforms:** Google Colab, Jupyter Notebook, GitHub
+- **Data Source:** [Brazilian E-Commerce Public Dataset by Olist — Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-## Real-data findings
+---
 
-The following values are from the included real-data results. The main analysis covers delivered orders; the order status analysis covers all orders. Currency is Brazilian reais (BRL).
+## 📂 Project Structure
 
-| Metric | Result |
+### 1. Data Cleaning & ETL
+
+**Objective:** Prepare reliable data for analysis while preserving the correct level of detail for orders, items and payments.
+
+- Cleaned and integrated eight source tables.
+- Checked missing values, duplicate records and referential integrity.
+- Created analysis-ready fact tables and exported summary results.
+
+**Files:** [`Olist_Analysis.ipynb`](Olist_Analysis.ipynb), [`pipeline.py`](pipeline.py)
+
+### 2. SQL Analysis
+
+**Objective:** Identify trends and business insights using SQL queries, joins, CTEs and window functions.
+
+- **Sales Performance:** Monthly sales trends, order volumes and average order value.
+- **Product Performance:** Top-selling categories and regional sales distribution.
+- **Payment Analysis:** Payment method usage and payment value shares.
+- **Operational Analysis:** Seller activity, delivery performance and customer review scores.
+
+**File:** [`analysis.sql`](analysis.sql)
+
+### 3. Customer Behaviour & Retention
+
+**Objective:** Understand repeat purchasing and identify customer segments for potential targeted campaigns.
+
+- **RFM Analysis:** Rule-based segmentation using recency, frequency and monetary value.
+- **Cohort Analysis:** Monthly retention based on customers' first observed delivered purchase.
+- **Repeat Purchase Analysis:** Identification of repeat customers and their share of unique buyers.
+
+**Files:** [`rfm_segments.csv`](real_results/rfm_segments.csv), [`cohorts.csv`](real_results/cohorts.csv), [`repeat_purchase.csv`](real_results/repeat_purchase.csv)
+
+### 4. Interactive Dashboard
+
+**Objective:** Communicate business performance and customer insights through clear visualizations.
+
+- Sales trends and key business KPIs.
+- Product category and regional performance.
+- Payment method distribution and seller activity.
+- Customer segmentation, cohort retention and delivery experience.
+
+**Files:** [`dashboard.html`](real_results/dashboard.html), [`dashboard.py`](dashboard.py)
+
+Download the HTML dashboard and open it in a browser to explore the interactive charts. GitHub's normal file preview does not execute HTML.
+
+A supplementary [Power BI implementation guide](POWER_BI_GUIDE.md) is included. The adapted Power BI report itself is not distributed pending verification and reuse permission.
+
+---
+
+## 📊 Key Findings
+
+| Business Metric | Result |
 |---|---:|
-| Source orders | 99,441 |
+| Total source orders | 99,441 |
 | Delivered orders | 96,478 |
-| Unique delivered-order customers | 93,358 |
+| Unique purchasing customers | 93,358 |
 | Merchandise sales | R$13,221,498.11 |
 | Average merchandise order value | R$137.04 |
-| Observed repeat customers | 2,801 |
-| Observed repeat customer rate | 3.00% |
+| Repeat customers | 2,801 |
+| Observed repeat purchase rate | 3.00% |
 | Credit card share of payment value | 78.46% |
-| Late delivery rate (96,470 observed deliveries) | 6.77% |
+| Late delivery rate | 6.77% |
 | Average order review score | 4.16 / 5 |
 
-### Insights and suggested business actions
+### Key Insights
 
-- Health and beauty led product categories by merchandise sales (R$1.23M); Sao Paulo led customer states (R$5.07M). Investigate category and regional performance when planning campaigns.
-- Credit cards accounted for 78.46% of recorded payment value. Consider monitoring payment completion and checkout friction; this dataset does not identify card networks or measure checkout conversion.
-- Seven rule-based RFM segments were identified. The recent high-spend segment contained 14,403 customers. Test tailored repeat-purchase campaigns rather than assuming they will increase retention.
-- On-time deliveries averaged 4.29/5 in order reviews versus 2.27/5 for late deliveries. Investigate delivery reliability and customer experience; the association does not establish causality.
-- Monthly merchandise sales increased through much of 2017, with a peak in November 2017. Partial edge months and low early volumes make some growth rates unstable.
+- **Regional Performance:** São Paulo recorded the highest merchandise sales (R$5.07 million).
+- **Product Performance:** Health and beauty was the leading category by merchandise sales (R$1.23 million).
+- **Customer Retention:** Seven RFM segments were identified, including 14,403 recent high-spend customers.
+- **Payment Behaviour:** Credit cards accounted for 78.46% of recorded payment value.
+- **Customer Experience:** On-time deliveries received an average review score of 4.29/5, compared with 2.27/5 for late deliveries.
+- **Sales Trends:** Monthly merchandise sales increased through much of 2017, peaking in November 2017.
 
-## View the dashboard
+---
 
-Download `real_results/dashboard.html` and open it in a web browser. GitHub does not execute HTML directly in its normal file preview.
+## 💡 Business Recommendations
 
-## Run in Google Colab (beginner-friendly)
+1. **Customer Retention:** Test targeted repeat-purchase campaigns for recent high-spend customers.
+2. **Marketing Strategy:** Investigate high-performing product categories and regions when planning campaigns.
+3. **Payment Experience:** Consider monitoring payment completion and checkout friction in future analyses.
+4. **Operational Efficiency:** Investigate late deliveries and their association with customer satisfaction.
 
-1. Open https://colab.research.google.com/ and upload `Olist_Analysis.ipynb`.
-2. Run cells in order. The saved notebook is set to `MODE = 'real'`; optionally switch to `demo` for a smoke test, then use `MODE = 'real'` and upload the original Kaggle dataset ZIP when prompted.
-3. Read the audit, KPIs, SQL outputs and limitations. Download the generated result ZIP. Open `dashboard.html` in a browser.
-4. Use the real output CSVs and `POWER_BI_GUIDE.md` to construct a Power BI Desktop report. Publish only verified real results and describe your actual contribution.
+These are proposed business actions, not measured improvements.
 
-## Run locally
 
-```bash
-pip install -r requirements.txt
-python demo_fixture.py
-python -m unittest test_pipeline -v
-python pipeline.py --data demo_data --out outputs/demo --mode demo
-python dashboard.py --out outputs/demo
-# Real run: extract Kaggle dataset CSVs into data/raw first
-python pipeline.py --data data/raw --out outputs/real --mode real
-python dashboard.py --out outputs/real
-```
-
-## Project design
-
-| File | Purpose |
-|---|---|
-| `Olist_Analysis.ipynb` | Self-contained guided notebook, demo and real data modes |
-| `pipeline.py` | Pandas cleaning, validation, fact tables, SQLite analysis, RFM, exports |
-| `analysis.sql` | Ten named SQL analyses using CTEs, window functions and grouped joins |
-| `dashboard.py` | Offline interactive Plotly dashboard generation |
-| `demo_fixture.py`, `test_pipeline.py` | Deterministic synthetic inputs and automated smoke tests |
-| `POWER_BI_GUIDE.md` | Power BI relationships, DAX, visuals and validation steps |
-| `real_results/` | Real-data aggregate CSVs, metadata and offline HTML dashboard |
-| `requirements.txt`, `.gitignore` | Dependencies and exclusions for generated/raw files |
-
-Eight source tables are required: orders, customers, order items, payments, reviews, products, sellers and category translations. Geolocation is intentionally omitted; state-level analysis uses customer and seller records. Each `order_fact` row is a delivered order. Each `item_fact` row is a delivered order item. Payment rows are kept separate; no many-to-many fan-out. Review records are averaged at order level. Untranslated categories retain their original name. Exact duplicates are removed; conflicting keys/orphans fail validation. Missing delivery and review dates/scores are not imputed. Missing item values for delivered orders cause the pipeline to stop rather than silently understate sales. Missing payments and discrepancies are reported in the audit.
-
-## Metric definitions and limitations
-
-- Merchandise sales = sum of delivered item prices, in BRL; excludes freight and is not net company revenue, margin or profit. AOV = merchandise sales / delivered orders.
-- Buyers = distinct `customer_unique_id`, not `customer_id` (order-specific). Repeat buyers have 2+ delivered orders observed in the chosen period.
-- RFM = recency days since last observed purchase (as-of last delivered purchase + 1 day), frequency = delivered orders, monetary = observed item spend. Recency/monetary percentile scores preserve ties; frequency uses repeat vs one-time. Segments are descriptive heuristics, not ML or predicted CLV.
-- Cohort = first observed delivered purchase month. Monthly retention = active cohort buyers / original cohort size. Observed no-activity cells are zero; future cells are excluded. Historical left truncation and right censoring, partial edge months and low repeat rates limit interpretation.
-- Late delivery compares actual and promised calendar dates, not timestamps; denominator excludes missing/invalid dates. Review averages exclude missing scores. Seller delivery reflects order outcomes, not isolated seller performance. Payment method order counts can overlap for split payments; payment value shares do not.
-- Delivery/review and spending patterns are observational; they do not establish causal effects. No cost data, true CLV, profit, or prediction is claimed.
-
-# Data Quality & Validation
-
-- Performed data quality checks for missing values, duplicate records and referential integrity.
-- Reconciled SQL analysis outputs against exported results.
-- Verified customer segmentation and key business metrics.
-- Passed three automated pipeline tests.
-- Documented payment discrepancies and dataset limitations to ensure transparent reporting.
