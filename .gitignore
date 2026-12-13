@@ -1,0 +1,11 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/
+demo_data/
+outputs/
+*.sqlite
+*.zip
+*.pbix
+*_fact.csv
+rfm_customers.csv
